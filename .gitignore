@@ -1,0 +1,7 @@
+venv/
+.env
+__pycache__/
+*.pyc
+instance/
+flaskr/static/uploads/*
+!flaskr/static/uploads/.gitkeep

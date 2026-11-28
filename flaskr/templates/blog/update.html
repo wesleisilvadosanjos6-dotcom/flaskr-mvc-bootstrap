@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Editar "{{ post.title }}"{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <form method="post" enctype="multipart/form-data" class="card card-body shadow-sm">
+        <div class="mb-3">
+          <label class="form-label" for="title">Título</label>
+          <input class="form-control" name="title" id="title"
+                 value="{{ request.form['title'] or post.title }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="body">Conteúdo</label>
+          <textarea class="form-control" name="body" id="body" rows="6">{{ request.form['body'] or post.body }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="imagem_post">Nova imagem (opcional – deixa em branco para manter a atual)</label>
+          <input class="form-control" type="file" name="imagem_post" id="imagem_post" accept="image/*">
+          {% if post.imagem_post %}
+            <div class="form-text">Imagem atual: {{ post.imagem_post }}</div>
+          {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

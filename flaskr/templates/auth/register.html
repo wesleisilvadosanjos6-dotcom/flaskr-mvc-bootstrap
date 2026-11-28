@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Registrar{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form method="post" enctype="multipart/form-data" class="card card-body shadow-sm">
+        <div class="mb-3">
+          <label class="form-label" for="username">Usuário</label>
+          <input class="form-control" name="username" id="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Senha</label>
+          <input class="form-control" type="password" name="password" id="password" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="avatar">Foto de perfil (opcional)</label>
+          <input class="form-control" type="file" name="avatar" id="avatar" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Criar conta</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
